@@ -1,0 +1,73 @@
+{
+ "_note": "From each subagent's completion notice: total tokens, tool calls, wall-clock ms.",
+ "opus_low": {
+  "tokens": 47613,
+  "tool_uses": 9,
+  "duration_ms": 95778
+ },
+ "fable_low": {
+  "tokens": 78056,
+  "tool_uses": 12,
+  "duration_ms": 292237
+ },
+ "opus_high": {
+  "tokens": 130073,
+  "tool_uses": 23,
+  "duration_ms": 904559
+ },
+ "fable_high": {
+  "tokens": 180241,
+  "tool_uses": 29,
+  "duration_ms": 1176375
+ },
+ "d_opus_low": {
+  "tokens": 54731,
+  "tool_uses": 8,
+  "duration_ms": 144897
+ },
+ "d_fable_low": {
+  "tokens": 95229,
+  "tool_uses": 12,
+  "duration_ms": 440208
+ },
+ "opus_max": {
+  "tokens": 298575,
+  "tool_uses": 94,
+  "duration_ms": 3411175
+ },
+ "d_opus_high": {
+  "tokens": 175941,
+  "tool_uses": 38,
+  "duration_ms": 1054238
+ },
+ "d_fable_high": {
+  "tokens": 186777,
+  "tool_uses": 25,
+  "duration_ms": 1212811
+ },
+ "sculta_fable_high": {
+  "tokens": 198213,
+  "tool_uses": 35,
+  "duration_ms": 1041171
+ },
+ "sculta_opus_high": {
+  "tokens": 123949,
+  "tool_uses": 31,
+  "duration_ms": 515784
+ },
+ "fable_max": {
+  "tokens": 302404,
+  "tool_uses": 105,
+  "duration_ms": 5806480
+ },
+ "d_opus_max": {
+  "tokens": 343964,
+  "tool_uses": 70,
+  "duration_ms": 3575932
+ },
+ "d_fable_max": {
+  "tokens": 151447,
+  "tool_uses": 166,
+  "duration_ms": 5132962
+ }
+}

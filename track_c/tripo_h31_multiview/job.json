@@ -1,0 +1,51 @@
+[
+  {
+    "created_at": "2026-12-07T18:34:15.229468Z",
+    "display_name": "Tripo H3.1 Multiview to 3D",
+    "id": "8776bcbf-2130-4e58-b5c4-b02933d746d1",
+    "job_type": "tripo_h3_1_multiview_to_3d",
+    "min_result_url": null,
+    "params": {
+      "auto_size": false,
+      "face_limit": 40000,
+      "folder_id": null,
+      "geometry_quality": "detailed",
+      "medias": [
+        {
+          "data": {
+            "id": "ff05462d-5585-499d-8784-a4a406557bfc",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_REDACTED/ff05462d-5585-499d-8784-a4a406557bfc.png"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "3e347041-38a7-4c95-ae14-6e0b94af7ae0",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_REDACTED/3e347041-38a7-4c95-ae14-6e0b94af7ae0.png"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "89a198ae-c501-45d4-8a47-2d008c35e49f",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_REDACTED/89a198ae-c501-45d4-8a47-2d008c35e49f.png"
+          },
+          "role": "image"
+        }
+      ],
+      "orientation": "default",
+      "pbr": true,
+      "quad": false,
+      "seed": null,
+      "texture": true,
+      "texture_alignment": "original_image",
+      "texture_quality": "detailed",
+      "texture_seed": null
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_REDACTED/hf_20261207_183415_8776bcbf-2130-4e58-b5c4-b02933d746d1.glb",
+    "status": "completed"
+  }
+]

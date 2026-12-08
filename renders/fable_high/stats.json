@@ -1,0 +1,41 @@
+{
+  "file": "track_a/fable_high/chest.glb",
+  "triangles": 27692,
+  "vertices": 20327,
+  "objects": [
+    "ChestBody",
+    "Hasp",
+    "Lid",
+    "Padlock",
+    "Sand",
+    "SpilledCoins",
+    "SunkenChest",
+    "Treasure"
+  ],
+  "mesh_objects": 7,
+  "materials": [
+    "Algae",
+    "Barnacle",
+    "Brass",
+    "Bronze",
+    "Dark",
+    "Emerald",
+    "Gold",
+    "GoldDark",
+    "Iron",
+    "Pearl",
+    "Pink",
+    "Ruby",
+    "Sand",
+    "Sapphire",
+    "Wood"
+  ],
+  "bbox_size_m": [
+    1.871,
+    1.535,
+    1.5
+  ],
+  "bbox_min_z": 0.0,
+  "has_lid": true,
+  "file_kb": 1177.2
+}

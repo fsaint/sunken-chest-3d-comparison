@@ -1,0 +1,20 @@
+{
+  "file": "/Users/fsaint/git/3d/track_c/hunyuan3d_v3/chest.glb",
+  "triangles": 39850,
+  "vertices": 32339,
+  "objects": [
+    "material"
+  ],
+  "mesh_objects": 1,
+  "materials": [
+    "Material.001"
+  ],
+  "bbox_size_m": [
+    0.958,
+    0.802,
+    0.71
+  ],
+  "bbox_min_z": -0.0,
+  "has_lid": false,
+  "file_kb": 40361.8
+}

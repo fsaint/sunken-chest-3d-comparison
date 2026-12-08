@@ -1,0 +1,36 @@
+[
+  {
+    "created_at": "2026-12-07T18:34:14.009836Z",
+    "display_name": "Tripo P2 Image to 3D",
+    "id": "a1d1a0b3-f508-4033-a869-ce748fb238bf",
+    "job_type": "tripo_p2_image_to_3d",
+    "min_result_url": null,
+    "params": {
+      "auto_size": false,
+      "delight": true,
+      "export_orientation": null,
+      "export_uv": true,
+      "face_limit": null,
+      "folder_id": null,
+      "medias": [
+        {
+          "data": {
+            "id": "89a198ae-c501-45d4-8a47-2d008c35e49f",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_REDACTED/89a198ae-c501-45d4-8a47-2d008c35e49f.png"
+          },
+          "role": "image"
+        }
+      ],
+      "pbr": true,
+      "quad": false,
+      "seed": null,
+      "texture": true,
+      "texture_quality": "detailed",
+      "texture_seed": null,
+      "texture_version": null
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_REDACTED/hf_20261207_183414_a1d1a0b3-f508-4033-a869-ce748fb238bf.glb",
+    "status": "completed"
+  }
+]

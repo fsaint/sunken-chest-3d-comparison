@@ -1,0 +1,20 @@
+{
+  "file": "/Users/fsaint/git/3d/track_c/tripo_p2/chest.glb",
+  "triangles": 4521,
+  "vertices": 3669,
+  "objects": [
+    "tripo_node_21749095-4c2b-4cb2-a3a8-cf184a0f409c"
+  ],
+  "mesh_objects": 1,
+  "materials": [
+    "tripo_material_21749095-4c2b-4cb2-a3a8-cf184a0f409c"
+  ],
+  "bbox_size_m": [
+    0.834,
+    1.0,
+    0.782
+  ],
+  "bbox_min_z": -0.391,
+  "has_lid": false,
+  "file_kb": 7119.1
+}

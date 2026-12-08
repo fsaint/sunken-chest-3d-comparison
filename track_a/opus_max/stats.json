@@ -1,0 +1,60 @@
+{
+ "glb_triangles": 36906,
+ "scene_triangles": 36906,
+ "materials": 19,
+ "images": 11,
+ "glb_bytes": 1955980,
+ "nodes": [
+  {
+   "name": "ChestBody",
+   "triangles": 9858,
+   "translation": null,
+   "rotation": null
+  },
+  {
+   "name": "Lid",
+   "triangles": 5562,
+   "translation": [
+    0,
+    0.5149999856948853,
+    -0.32199999690055847
+   ],
+   "rotation": [
+    -0.3826834559440613,
+    0,
+    0,
+    0.9238795638084412
+   ]
+  },
+  {
+   "name": "Padlock",
+   "triangles": 444,
+   "translation": null,
+   "rotation": null
+  },
+  {
+   "name": "Sand",
+   "triangles": 1800,
+   "translation": null,
+   "rotation": null
+  },
+  {
+   "name": "SpilledCoins",
+   "triangles": 880,
+   "translation": null,
+   "rotation": null
+  },
+  {
+   "name": "Treasure",
+   "triangles": 18362,
+   "translation": null,
+   "rotation": null
+  },
+  {
+   "name": "SunkenTreasureChest",
+   "triangles": 0,
+   "translation": null,
+   "rotation": null
+  }
+ ]
+}

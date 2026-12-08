@@ -1,0 +1,20 @@
+{
+  "file": "/Users/fsaint/git/3d/track_c/meshy_7/chest.glb",
+  "triangles": 30000,
+  "vertices": 35386,
+  "objects": [
+    "Mesh_0"
+  ],
+  "mesh_objects": 1,
+  "materials": [
+    "Material_0"
+  ],
+  "bbox_size_m": [
+    1.903,
+    1.703,
+    1.478
+  ],
+  "bbox_min_z": -0.74,
+  "has_lid": false,
+  "file_kb": 12793.1
+}

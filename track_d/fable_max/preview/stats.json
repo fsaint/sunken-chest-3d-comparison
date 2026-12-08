@@ -1,0 +1,39 @@
+{
+  "file": "/Users/fsaint/git/3d/track_d/fable_max/chest.glb",
+  "triangles": 36890,
+  "vertices": 28686,
+  "objects": [
+    "ChestBody",
+    "Lid",
+    "LidHasp",
+    "Padlock",
+    "Sand",
+    "SpilledCoins",
+    "Treasure",
+    "TreasureChest"
+  ],
+  "mesh_objects": 7,
+  "materials": [
+    "Algae",
+    "AntiqueGold",
+    "Barnacle",
+    "Brass",
+    "GemBlue",
+    "GemGreen",
+    "GemPink",
+    "GemRed",
+    "Gold",
+    "Iron",
+    "Pearl",
+    "Sand",
+    "Wood"
+  ],
+  "bbox_size_m": [
+    1.331,
+    1.367,
+    1.339
+  ],
+  "bbox_min_z": 0.0,
+  "has_lid": true,
+  "file_kb": 1937.2
+}

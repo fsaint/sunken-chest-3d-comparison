@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunken Chest Model Comparison</title>
+<meta name="claude:search" content="A slide deck comparing AI-built 3D models of a sunken pirate treasure chest, made by Claude models writing Blender scripts or plain code at different effort levels, by Higgsfield image-to-3D generators and with the Sculta engine. Each group slide starts covered; clicking a chest reveals it spinning full screen. Ends with a full comparison table, charts and takeaways, on a sandy, sea-teal salvage-log look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a salvage log from the seabed, presented slide by slide; calm, exact, a little theatrical at each reveal.
+IDEA: a dive briefing deck: the brief, the crews, then each crew's haul uncovered one chest at a time.
+PICTURE: the spinning chests themselves; covered crates on the reveal slides, the reference painting on the title.
+COLOUR and TYPE: wet sand ground, deep sea-teal ink, coral accent, brass for Higgsfield; Fraunces titles, Instrument Sans text.
+LAYOUT: full-screen slides in a sideways snap scroller, one idea per slide, nav bar pinned at the bottom.
+*/
+:root{color-scheme:light dark;
+ --bg:light-dark(#ece3cf,#0c1f24);--ink:light-dark(#12282d,#e6efe9);--mute:light-dark(#5b6b66,#93a8a3);
+ --card:light-dark(#f7f1e3,#12303a);--stage:light-dark(#d9e6e2,#163c47);--line:light-dark(#d2c6aa,#24505c);
+ --acc:#e0573a;--teal:light-dark(#1d6b72,#5fc2c0);--brass:light-dark(#b08a2e,#e2b84e);--nav:56px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,64px)}h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px}
+p{margin:0}
+.mute{color:var(--mute)}
+.deck{display:flex;height:calc(100dvh - var(--nav));overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(20px,3.2vw,48px) max(4vw,16px) 24px;display:flex;flex-direction:column;gap:clamp(14px,2vw,24px)}
+.slide>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.kicker{font-size:15px;color:var(--teal);font-weight:600}
+nav.bar{position:fixed;inset:auto 0 0 0;height:var(--nav);display:flex;align-items:center;gap:10px;padding:0 max(4vw,12px);border-top:1px solid var(--line);background:var(--bg);z-index:5}
+nav.bar button{font:inherit;font-size:15px;min-height:40px;min-width:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+nav.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav.bar button:focus-visible,.cover:focus-visible,.open:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.count{font-variant-numeric:tabular-nums;color:var(--mute);margin-inline-start:auto;white-space:nowrap}
+.dots{display:flex;gap:6px;overflow:hidden}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+.dots i.on{background:var(--acc)}
+/* title */
+.title{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;height:100%}
+.title img{width:100%;max-height:calc(100dvh - var(--nav) - 80px);object-fit:contain;border-radius:16px;background:var(--stage)}
+.title .lede{font-size:clamp(17px,1.6vw,21px);max-width:44ch;margin-top:18px;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;background:var(--card)}
+/* brief */
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,3vw,40px);flex:1;min-height:0}
+.brief ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:17px}
+.refs{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.refs figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:var(--stage)}
+.refs figure:first-child{grid-row:span 2}
+.refs img{width:100%;height:100%;object-fit:cover;display:block}
+.refs figcaption{position:absolute;left:8px;bottom:6px;font-size:13px;background:rgb(0 0 0/.55);color:#fff;padding:1px 8px;border-radius:99px}
+/* approaches */
+.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;flex:1;align-content:center}
+.track{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.track b{font:600 22px/1.1 Fraunces,Georgia,serif}
+.track .n{font:600 44px/1 Fraunces,Georgia,serif;color:var(--teal)}
+.track.hf .n{color:var(--brass)}.track.sc .n{color:var(--acc)}
+/* reveal grid */
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:14px;flex:1;min-height:420px}
+.sgrid.all{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.sgrid.all .stage{min-height:120px}.sgrid.all .tag{font-size:11px;padding:1px 8px;left:6px;top:6px}.sgrid.all .card{border-radius:10px}
+.sgrid.one{grid-template-columns:minmax(0,520px);justify-content:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.stage{position:relative;flex:1;min-height:150px;background:radial-gradient(circle at 50% 40%,var(--card),var(--stage) 70%)}
+.stage model-viewer,.stage img{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent}
+.stage img{object-fit:contain}
+.tag{position:absolute;left:10px;top:10px;font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);padding:2px 10px;border-radius:99px;z-index:2}
+.pending{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);text-align:center;padding:20px}
+.line{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px;font-size:14px;font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
+.line b{font-weight:600}
+.cover{position:absolute;inset:0;width:100%;border:0;cursor:pointer;display:grid;place-content:center;justify-items:center;gap:10px;font:600 16px/1.2 "Instrument Sans",system-ui,sans-serif;
+ color:light-dark(#6b5a33,#d8c48e);background:repeating-linear-gradient(135deg,light-dark(#e3d6b6,#173842) 0 14px,light-dark(#dccda9,#1a3f4a) 14px 28px)}
+.cover svg{width:min(40%,140px);color:light-dark(#9c8550,#c9b072);transition:transform .25s}
+.cover:hover svg,.cover:focus-visible svg{transform:translateY(-4px) scale(1.04)}
+.open{position:absolute;inset:0;width:100%;background:transparent;border:0;cursor:zoom-in;z-index:1}
+.gtools{display:flex;gap:8px;align-items:center}
+.gtools button{font:inherit;font-size:14px;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+/* table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+thead th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+tr.grp td{text-align:left;font:600 16px/1.2 Fraunces,Georgia,serif;padding-top:16px;border-bottom:1px solid var(--ink);color:var(--teal)}
+tr.run td.dim{color:var(--mute);font-style:italic}
+.tnote{font-size:13px;color:var(--mute);max-width:110ch}
+/* charts */
+.cmp{display:grid;gap:18px 32px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.metric h3{font-size:17px;margin:0 0 6px}
+.brow{display:grid;grid-template-columns:11em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.brow span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk{height:12px;background:var(--stage);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--teal);border-radius:4px}
+.fill.fable{background:var(--acc)}.fill.hf{background:var(--brass)}
+.brow .v{text-align:right;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* takeaways */
+.take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;align-content:center}
+.take div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.take b{display:block;font:600 22px/1.15 Fraunces,Georgia,serif;margin-bottom:6px}
+/* notes */
+details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.notes{font-size:14px;white-space:pre-wrap;margin-top:6px;max-width:110ch}
+/* full screen reveal */
+#full{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 42%,light-dark(#f7f1e3,#1b4a56),light-dark(#cfdcd8,#081619) 75%);cursor:zoom-out;display:grid;grid-template-rows:minmax(0,1fr) auto;outline:none;animation:pop .35s ease-out}
+#full[hidden]{display:none}
+#full model-viewer{width:100%;height:100%;pointer-events:none;--poster-color:transparent;opacity:0;transition:opacity .5s ease-out}
+#full.loaded model-viewer{opacity:1}
+#fullwait{position:absolute;inset:0 0 120px;display:grid;place-items:center;font:600 22px/1 Fraunces,Georgia,serif;color:var(--mute);pointer-events:none}
+#full.loaded #fullwait{display:none}
+#fullcap{text-align:center;padding:0 16px 24px;display:grid;gap:4px}
+#fullcap b{font:600 clamp(28px,4vw,48px)/1.05 Fraunces,Georgia,serif}
+#fullcap span{font-variant-numeric:tabular-nums;color:var(--mute)}
+#fullcap small{color:var(--mute);font-size:13px}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#full{animation:none}.cover svg{transition:none}.deck{scroll-behavior:auto}}
+@media(max-width:900px){.title,.brief{grid-template-columns:1fr}.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(260px,auto)}.cmp,.take{grid-template-columns:1fr}}
+@media(max-width:900px){.sgrid.all{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:200px}}
+@media(max-width:600px){.sgrid.all{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sgrid,.tracks{grid-template-columns:1fr}.dots{display:none}.brow{grid-template-columns:8em minmax(0,1fr) 5.5em}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" tabindex="-1">
+
+<section class="slide" aria-label="Title">
+ <div class="title">
+  <div>
+   <p class="kicker">Model comparison · fish tank app asset</p>
+   <h1 id="ttl">Twenty ways to raise one sunken treasure chest</h1>
+   <p class="lede">The same half-open pirate chest, built by Claude writing Blender scripts, by Claude writing raw code with no 3D software, by Higgsfield's image-to-3D generators, and with the Sculta engine.</p>
+   <div class="pills"><span>Opus 5.5</span><span>Fable 5.2</span><span>low · high · max effort</span><span>6 Higgsfield models</span><span>Sculta</span></div>
+  </div>
+  <img src="reference/ref_02_sunken_pirate.jpg" alt="Reference painting: half-open sunken pirate chest full of gold and jewels">
+ </div>
+</section>
+
+<section class="slide" aria-label="The brief">
+ <header><h2>The brief</h2><p class="mute">Same text and the same three images for every run</p></header>
+ <div class="brief">
+  <ul>
+   <li>A decoration for a semi-realistic virtual fish tank for kids</li>
+   <li>Weathered plank chest, domed lid propped open about 45°</li>
+   <li>Iron bands, brass straps and corners, rivets, padlock, ring handles</li>
+   <li>Gold coins, two jewelled goblets, pearls, big red, green and blue gems</li>
+   <li>Barnacles and algae; sits on a sand mound with spilled coins</li>
+   <li>Real-time budget: under about 40k triangles, 1 m wide</li>
+   <li>The lid as its own part on the hinge, so the app can open and close it</li>
+  </ul>
+  <div class="refs">
+   <figure><img src="reference/ref_02_sunken_pirate.jpg" alt="Reference three-quarter view"><figcaption>Three-quarter</figcaption></figure>
+   <figure><img src="reference/ref_02_front.jpg" alt="Reference front view"><figcaption>Front</figcaption></figure>
+   <figure><img src="reference/ref_02_side.jpg" alt="Reference side view"><figcaption>Side</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="slide" aria-label="Four approaches">
+ <header><h2>Four ways to build it</h2><p class="mute">Every result exported as a .glb and lit the same way</p></header>
+ <div class="tracks">
+  <div class="track"><span class="n" data-count="Blender script">6</span><b>Claude · Blender script</b><p>Opus and Fable at low, high and max effort write a Python script that Blender runs headless to build and export the model.</p></div>
+  <div class="track"><span class="n" data-count="plain code">6</span><b>Claude · plain code</b><p>Same six, but no 3D software: standard-library Python that computes every vertex and writes the .glb byte by byte.</p></div>
+  <div class="track hf"><span class="n" data-count="Higgsfield">6</span><b>Higgsfield · image to 3D</b><p>Tripo, Hunyuan3D, Meshy and Higgsfield's own model turn the reference images straight into a textured mesh.</p></div>
+  <div class="track sc"><span class="n" data-count="Sculta">1</span><b>Sculta engine</b><p>Opus and Fable at high effort drive a lightweight modelling engine: a generated scene file of primitives and booleans, exported to .glb.</p></div>
+ </div>
+</section>
+
+<!-- group reveal slides are inserted here -->
+<section class="slide" id="tableSlide" aria-label="Comparison table">
+ <header><h2>Everything side by side</h2><p class="mute" id="tableCount"></p></header>
+ <div class="scroll"><table id="tbl"></table></div>
+ <p class="tnote">Time is each agent's own measured build time; for Higgsfield, submit to result including queue. ≈ $ for Claude runs is the API-equivalent cost assuming 85% cached input, 10% fresh input and 5% output (Opus 5.5 $4/$20, Fable 5.2 $8/$40 per million tokens); these runs used a Claude Code plan. Higgsfield dollars assume $0.043–0.05 per credit. Vertices are counted as exported. File is the delivered .glb; Higgsfield originals were shrunk to the web copy shown in brackets for this page.</p>
+</section>
+
+<section class="slide" aria-label="Charts">
+ <header><h2>Time, cost and weight</h2>
+  <div class="legend"><span><i style="background:var(--teal)"></i>Opus 5.5</span><span><i style="background:var(--acc)"></i>Fable 5.2</span><span><i style="background:var(--brass)"></i>Higgsfield</span></div></header>
+ <div class="cmp" id="cmp"></div>
+</section>
+
+<section class="slide" aria-label="Takeaways">
+ <header><h2>What we learned</h2><p class="mute" id="takeNote"></p></header>
+ <div class="take">
+  <div><b>Higgsfield wins on looks and speed</b>2–4 minutes and under $2 a model, with surfaces painted straight from the reference. But each is one fused mesh with no lid to animate, and the raw files are 7–40 MB.</div>
+  <div><b>Claude wins on structure</b>Every Claude model has a separate, hinged lid and named parts, at 1–4.4 MB and an API-equivalent $0.07–0.90. It takes 1 to 96 minutes and looks more procedural.</div>
+  <div><b>Max effort buys checks, not polish</b>Max runs took 3.5–5× longer than high and up to 2.3× the tokens, spending it on self-checks (validators, closed-lid and back views, determinism) rather than a visibly better chest.</div>
+  <div><b>No 3D software needed</b>Writing the .glb by hand matched the Blender runs on time, tokens and detail. The Sculta engine went further: the most detailed models of all (Opus 76k triangles and 336 parts, mostly single coins; Fable 50k and 85 named parts) in 9–17 minutes.</div>
+ </div>
+</section>
+
+<section class="slide" aria-label="Build notes">
+ <header><h2>Build notes</h2><p class="mute">Each run's own report, unedited</p></header>
+ <div id="notes"></div>
+</section>
+
+<section class="slide" id="finale" aria-label="All models">
+ <header><h2>The whole haul</h2><p class="mute" id="finaleNote">Every chest, spinning together</p></header>
+ <div class="sgrid all" id="allGrid"></div>
+</section>
+</main>
+
+<nav class="bar" aria-label="Slides">
+ <button id="prev" aria-label="Previous slide">←</button>
+ <button id="next" aria-label="Next slide">→</button>
+ <button id="spin" aria-pressed="true">Spin</button>
+ <div class="dots" id="dots" aria-hidden="true"></div>
+ <span class="count" id="count"></span>
+</nav>
+
+<div id="full" hidden role="dialog" aria-modal="true" aria-label="Model full screen" tabindex="-1">
+ <model-viewer id="fullmv" auto-rotate auto-rotate-delay="0" rotation-per-second="30deg" shadow-intensity="1" exposure="1" interaction-prompt="none"></model-viewer>
+ <div id="fullwait">Revealing…</div>
+ <div id="fullcap"></div>
+</div>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<script>
+{
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n=v=>v==null?"—":Number(v).toLocaleString("en-US");
+const dur=s=>s==null?"—":s<90?s+" s":Math.floor(s/60)+" min "+String(s%60).padStart(2,"0")+" s";
+const time=r=>r.duration_s??r.wall_s;
+const kb=v=>v==null?"—":(v/1024).toFixed(1)+" MB";
+const RATE={"Opus 5.5":1.57,"Fable 5.2":2.97}; // $ per million tokens at an 85/10/5 cached/fresh/output mix
+const apiUsd=r=>r.tokens&&RATE[r.model]?r.tokens/1e6*RATE[r.model]:null;
+const money=r=>r.usd?`$${r.usd[0].toFixed(2)}–${r.usd[1].toFixed(2)}`:apiUsd(r)!=null?"$"+apiUsd(r).toFixed(2):"—";
+const cost=r=>r.track==="C"?`${n(r.credits)} credits`:r.tokens?`${n(r.tokens)} tokens`:"—";
+const CHEST=`<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14 40h92v40a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="currentColor" opacity=".9"/><path d="M14 40c0-20 20-30 46-30s46 10 46 30z" fill="currentColor" opacity=".7"/><rect x="50" y="36" width="20" height="22" rx="3" fill="var(--bg)"/><circle cx="60" cy="47" r="3.5" fill="currentColor"/><path d="M58 49h4l1 6h-6z" fill="currentColor"/><path d="M14 52h92M34 40v44M86 40v44" stroke="var(--bg)" stroke-width="3" opacity=".5"/></svg>`;
+let runs=[],groups=[],pending={},spin=true,revealed=new Set();
+try{revealed=new Set(JSON.parse(localStorage.getItem("chest-revealed")||"[]"))}catch{}
+const save=()=>{try{localStorage.setItem("chest-revealed",JSON.stringify([...revealed]))}catch{}};
+const deck=document.getElementById("deck"),tableSlide=document.getElementById("tableSlide");
+const byId=id=>runs.find(r=>r.id===id);
+
+function card(id){
+ const r=byId(id),label=r?r.label:(pending[id]||id),tag=`<span class="tag">${esc(label)}</span>`;
+ if(!r)return `<article class="card"><div class="stage">${tag}<div class="pending">Still building…</div></div><div class="line mute">Not finished yet</div></article>`;
+ if(!revealed.has(id))return `<article class="card"><div class="stage">${tag}<button class="cover" data-open="${esc(id)}" aria-label="Reveal ${esc(label)}">${CHEST}<span>Click to reveal</span></button></div><div class="line mute">Hidden</div></article>`;
+ return `<article class="card"><div class="stage">${tag}<model-viewer src="${esc(r.glb)}" alt="${esc(label)} chest" ${spin?"auto-rotate":""} auto-rotate-delay="0" rotation-per-second="24deg" camera-orbit="35deg 72deg auto" shadow-intensity="1" interaction-prompt="none" loading="lazy"></model-viewer><button class="open" data-open="${esc(id)}" aria-label="Show ${esc(label)} full screen"></button></div>
+  <div class="line"><span><b>${dur(time(r))}</b></span><span>${cost(r)}</span><span>${money(r)}</span><span>${n(r.triangles)} tris</span><span>${r.has_lid?"separate lid":"one mesh"}</span></div></article>`;
+}
+function renderGroups(){
+ document.querySelectorAll(".slide.grp").forEach(s=>s.remove());
+ tableSlide.insertAdjacentHTML("beforebegin",groups.map(([g,ids],i)=>{
+  const done=ids.filter(id=>byId(id)),shown=done.filter(id=>revealed.has(id)).length;
+  return `<section class="slide grp" data-g="${i}" aria-label="${esc(g)}"><header><div><p class="kicker">Reveal ${i+1} of ${groups.length}</p><h2>${esc(g)}</h2></div>
+  <div class="gtools"><span class="mute">${shown} of ${ids.length} revealed</span><button data-all="${i}">Reveal all</button><button data-none="${i}">Cover all</button></div></header>
+  <div class="sgrid ${ids.length===1?"one":""}">${ids.map(card).join("")}</div></section>`;}).join(""));
+ buildDots();
+}
+function renderGroup(i){
+ const s=deck.querySelector(`.slide.grp[data-g="${i}"]`);if(!s)return;
+ const ids=groups[i][1];
+ s.querySelector(".sgrid").innerHTML=ids.map(card).join("");
+ const done=ids.filter(id=>byId(id)),shown=done.filter(id=>revealed.has(id)).length;
+ s.querySelector(".gtools .mute").textContent=`${shown} of ${ids.length} revealed`;
+}
+function renderAll(){
+ const all=groups.flatMap(([,ids])=>ids.map(byId).filter(Boolean));
+ document.getElementById("finaleNote").textContent=`All ${all.length} chests, spinning together`;
+ document.getElementById("allGrid").innerHTML=all.map(r=>`<article class="card"><div class="stage"><span class="tag">${esc(r.track==="C"||r.track==="S"?r.label:`${r.model} · ${r.effort}${r.track==="D"?" · code":""}`)}</span><model-viewer src="${esc(r.glb)}" alt="${esc(r.label)} chest" ${spin?"auto-rotate":""} auto-rotate-delay="0" rotation-per-second="24deg" camera-orbit="35deg 72deg auto" shadow-intensity="1" interaction-prompt="none" loading="lazy"></model-viewer></div></article>`).join("");
+}
+function renderTable(){
+ const head=`<thead><tr><th>Run</th><th>Time</th><th>Tokens / credits</th><th>≈ $</th><th>Tool calls</th><th>Triangles</th><th>Vertices</th><th>Lid</th><th>Parts</th><th>Materials</th><th>File</th><th>Runs</th></tr></thead>`;
+ const body=groups.map(([g,ids])=>`<tr class="grp"><td colspan="12">${esc(g)}</td></tr>`+ids.map(id=>{
+  const r=byId(id);
+  if(!r)return `<tr class="run"><td>${esc(pending[id]||id)}</td><td class="dim" colspan="11">still running</td></tr>`;
+  return `<tr class="run"><td>${esc(r.label)}</td><td>${dur(time(r))}</td><td>${cost(r)}</td><td>${money(r)}</td><td>${n(r.tool_uses)}</td><td>${n(r.triangles)}</td><td>${n(r.vertices)}</td><td>${r.has_lid?"yes":"no"}</td><td>${n(r.objects.length)}</td><td>${n(r.materials)}</td><td>${kb(r.file_kb)}${r.web_kb?` (${kb(r.web_kb)})`:""}</td><td>${n(r.iterations)}</td></tr>`;
+ }).join("")).join("");
+ document.getElementById("tbl").innerHTML=head+"<tbody>"+body+"</tbody>";
+ const total=groups.reduce((a,g)=>a+g[1].length,0);
+ document.getElementById("tableCount").textContent=`${runs.length} of ${total} models finished`;
+ document.getElementById("takeNote").textContent=runs.length<total?`Based on the ${runs.length} of ${total} models finished so far`:`All ${total} models`;
+}
+function renderCmp(){
+ const all=groups.flatMap(([g,ids])=>ids.map(byId).filter(Boolean));
+ const cls=r=>r.track==="C"?"hf":r.model.startsWith("Fable")?"fable":"";
+ const short=r=>r.track==="C"||r.track==="S"?r.label:`${r.model.split(" ")[0]} ${r.effort}${r.track==="D"?" · code":""}`;
+ const metrics=[["Build time",time,dur,all],["≈ Cost in dollars",r=>r.usd?(r.usd[0]+r.usd[1])/2:apiUsd(r),v=>v==null?"—":"$"+v.toFixed(2),all],["Triangles",r=>r.triangles,n,all],["Delivered file size",r=>r.file_kb,kb,all]];
+ document.getElementById("cmp").innerHTML=metrics.map(([name,f,fmt,list])=>{
+  const max=Math.max(...list.map(r=>f(r)||0))||1;
+  return `<div class="metric"><h3>${name}</h3>${list.map(r=>`<div class="brow"><span title="${esc(short(r))}">${esc(short(r))}</span><div class="trk"><div class="fill ${cls(r)}" style="width:${((f(r)||0)/max*100).toFixed(1)}%"></div></div><span class="v">${fmt(f(r))}</span></div>`).join("")}</div>`;
+ }).join("");
+}
+function renderNotes(){
+ const md=t=>esc(t).replace(/^#+\s*(.*)$/gm,"<strong>$1</strong>").replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"$1");
+ document.getElementById("notes").innerHTML=groups.flatMap(([g,ids])=>ids.map(byId).filter(Boolean).map(r=>`<details><summary>${esc(g)} — ${esc(r.label)}</summary><div class="notes">${md(r.notes_md||"No notes written.")}</div></details>`)).join("");
+}
+
+// ---- slide navigation ----
+const slides=()=>[...deck.querySelectorAll(".slide")];
+let cur=0;
+function buildDots(){document.getElementById("dots").innerHTML=slides().map(()=>"<i></i>").join("");mark();}
+function mark(){
+ const all=slides();
+ document.getElementById("count").textContent=`${cur+1} / ${all.length}`;
+ document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("on",i===cur));
+ document.getElementById("prev").disabled=cur===0;document.getElementById("next").disabled=cur===all.length-1;
+}
+function go(i){const all=slides();i=Math.max(0,Math.min(all.length-1,i));all[i].scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",inline:"start",block:"nearest"});}
+deck.addEventListener("scroll",()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur){cur=i;mark();try{history.replaceState(null,"","#slide-"+(i+1))}catch{}}},{passive:true});
+document.getElementById("prev").onclick=()=>go(cur-1);
+document.getElementById("next").onclick=()=>go(cur+1);
+document.addEventListener("keydown",e=>{
+ if(!full.hidden){if(["Escape"," ","Enter"].includes(e.key)){e.preventDefault();closeFull();}return;}
+ if(e.target.closest("input,textarea,select"))return;
+ if(["ArrowRight","PageDown"].includes(e.key)){e.preventDefault();go(cur+1);}
+ else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(cur-1);}
+ else if(e.key==="Home"){e.preventDefault();go(0);}else if(e.key==="End"){e.preventDefault();go(slides().length-1);}
+});
+document.getElementById("spin").onclick=e=>{spin=!spin;e.currentTarget.setAttribute("aria-pressed",spin);deck.querySelectorAll(".sgrid model-viewer").forEach(v=>spin?v.setAttribute("auto-rotate",""):v.removeAttribute("auto-rotate"));};
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){spin=false;document.getElementById("spin").setAttribute("aria-pressed","false");}
+
+// ---- reveal ----
+const full=document.getElementById("full"),fullMv=document.getElementById("fullmv"),fullCap=document.getElementById("fullcap");
+let openedAt=0,openGroup=null,openId=null;
+fullMv.addEventListener("load",()=>full.classList.add("loaded"));
+function openFull(id){
+ const r=byId(id);if(!r)return;
+ revealed.add(id);save();openId=id;
+ openGroup=groups.findIndex(g=>g[1].includes(id));
+ full.classList.remove("loaded");openedAt=performance.now();
+ fullMv.setAttribute("src",r.glb);fullMv.setAttribute("alt",r.label+" chest");fullMv.setAttribute("camera-orbit","35deg 72deg auto");
+ fullCap.innerHTML=`<b>${esc(r.label)}</b><span>${dur(time(r))} · ${cost(r)} · ${money(r)} · ${n(r.triangles)} triangles · ${r.has_lid?"separate lid":"one mesh"}</span><small>Click anywhere to close</small>`;
+ full.hidden=false;full.focus();
+}
+function closeFull(){
+ if(full.hidden||performance.now()-openedAt<600)return; // ignore the click that opened it
+ full.hidden=true;fullMv.removeAttribute("src");
+ if(openGroup>=0)renderGroup(openGroup);
+ deck.querySelector(`.open[data-open="${CSS.escape(openId||"")}"]`)?.focus({preventScroll:true});
+}
+full.addEventListener("click",closeFull);
+deck.addEventListener("click",e=>{
+ const b=e.target.closest("[data-open]");if(b){e.preventDefault();e.stopPropagation();openFull(b.dataset.open);return;}
+ const a=e.target.closest("[data-all]"),c=e.target.closest("[data-none]");
+ if(a){groups[a.dataset.all][1].forEach(id=>byId(id)&&revealed.add(id));save();renderGroup(+a.dataset.all);}
+ if(c){groups[c.dataset.none][1].forEach(id=>revealed.delete(id));save();renderGroup(+c.dataset.none);}
+});
+
+buildDots();
+fetch("data.json").then(r=>r.json()).then(d=>{
+ runs=d.runs;groups=d.groups||[];pending=d.pending||{};
+ const W=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three","twenty-four","twenty-five"];
+ const tot=groups.reduce((x,[,ids])=>x+ids.length,0),w=W[tot]||String(tot);
+ document.getElementById("ttl").textContent=w[0].toUpperCase()+w.slice(1)+" ways to raise one sunken treasure chest";
+ document.querySelectorAll("[data-count]").forEach(el=>{el.textContent=groups.filter(([g])=>g.includes(el.dataset.count)).reduce((a,[,ids])=>a+ids.length,0);});
+ renderGroups();renderTable();renderCmp();renderNotes();renderAll();
+ const m=/^#slide-(\d+)$/.exec(location.hash);if(m)requestAnimationFrame(()=>{const s=slides()[+m[1]-1];if(s)deck.scrollLeft=s.offsetLeft;});
+}).catch(()=>{tableSlide.querySelector(".scroll").textContent="Could not load the run data.";});
+}
+</script>
+</body>
+</html>

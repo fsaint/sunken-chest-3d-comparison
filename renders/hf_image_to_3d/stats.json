@@ -1,0 +1,20 @@
+{
+  "file": "/Users/fsaint/git/3d/track_c/hf_image_to_3d/chest.glb",
+  "triangles": 30000,
+  "vertices": 24205,
+  "objects": [
+    "Mesh_0"
+  ],
+  "mesh_objects": 1,
+  "materials": [
+    "Material_0"
+  ],
+  "bbox_size_m": [
+    1.898,
+    1.61,
+    1.399
+  ],
+  "bbox_min_z": -0.7,
+  "has_lid": false,
+  "file_kb": 11857.4
+}

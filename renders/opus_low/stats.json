@@ -1,0 +1,34 @@
+{
+  "file": "/Users/fsaint/git/3d/track_a/opus_low/chest.glb",
+  "triangles": 14604,
+  "vertices": 26519,
+  "objects": [
+    "ChestBody",
+    "Lid",
+    "Sand",
+    "Treasure"
+  ],
+  "mesh_objects": 4,
+  "materials": [
+    "Algae",
+    "Barnacle",
+    "Brass",
+    "Emerald",
+    "Gold",
+    "Iron",
+    "Pearl",
+    "Ruby",
+    "Sand",
+    "Sapphire",
+    "Wood",
+    "WoodDark"
+  ],
+  "bbox_size_m": [
+    1.832,
+    1.537,
+    1.328
+  ],
+  "bbox_min_z": -0.003,
+  "has_lid": true,
+  "file_kb": 930.5
+}

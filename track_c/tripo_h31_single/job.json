@@ -1,0 +1,35 @@
+[
+  {
+    "created_at": "2026-12-07T18:34:13.584023Z",
+    "display_name": "Tripo H3.1 Image to 3D",
+    "id": "2ff25b6e-f63f-4fe0-abd4-f9d8bcb213d5",
+    "job_type": "tripo_h3_1_image_to_3d",
+    "min_result_url": null,
+    "params": {
+      "auto_size": false,
+      "face_limit": 40000,
+      "folder_id": null,
+      "geometry_quality": "detailed",
+      "medias": [
+        {
+          "data": {
+            "id": "89a198ae-c501-45d4-8a47-2d008c35e49f",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_REDACTED/89a198ae-c501-45d4-8a47-2d008c35e49f.png"
+          },
+          "role": "image"
+        }
+      ],
+      "orientation": "default",
+      "pbr": true,
+      "quad": false,
+      "seed": null,
+      "texture": true,
+      "texture_alignment": "original_image",
+      "texture_quality": "detailed",
+      "texture_seed": null
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_REDACTED/hf_20261207_183413_2ff25b6e-f63f-4fe0-abd4-f9d8bcb213d5.glb",
+    "status": "completed"
+  }
+]

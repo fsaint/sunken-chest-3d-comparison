@@ -1,0 +1,20 @@
+{
+  "file": "/Users/fsaint/git/3d/track_c/tripo_h31_multiview/chest.glb",
+  "triangles": 38130,
+  "vertices": 26805,
+  "objects": [
+    "tripo_node_bce1d8b7-e92e-48da-b326-9121178db7dc"
+  ],
+  "mesh_objects": 1,
+  "materials": [
+    "tripo_material_bce1d8b7-e92e-48da-b326-9121178db7dc"
+  ],
+  "bbox_size_m": [
+    0.868,
+    0.981,
+    0.775
+  ],
+  "bbox_min_z": -0.385,
+  "has_lid": false,
+  "file_kb": 9298.3
+}

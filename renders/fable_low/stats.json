@@ -1,0 +1,43 @@
+{
+  "file": "/Users/fsaint/git/3d/track_a/fable_low/chest.glb",
+  "triangles": 27078,
+  "vertices": 26431,
+  "objects": [
+    "ChestBody",
+    "Lid",
+    "Padlock",
+    "Sand",
+    "SpilledCoins",
+    "Treasure"
+  ],
+  "mesh_objects": 6,
+  "materials": [
+    "Algae",
+    "Barnacle",
+    "Brass",
+    "Dark",
+    "GemBlue",
+    "GemGreen",
+    "GemPink",
+    "GemRed",
+    "GobletGold",
+    "Gold",
+    "GoldHeap",
+    "Iron",
+    "IronRivet",
+    "Pearl",
+    "Sand",
+    "WoodA",
+    "WoodB",
+    "WoodC",
+    "WoodInside"
+  ],
+  "bbox_size_m": [
+    1.996,
+    1.698,
+    1.362
+  ],
+  "bbox_min_z": 0.0,
+  "has_lid": true,
+  "file_kb": 799.6
+}
